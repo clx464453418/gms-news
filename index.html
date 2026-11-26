@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>枫叶情报站 · GMS 国际服中文资讯</title>
+<meta name="description" content="冒险岛国际服（GMS）最新资讯中文站，同步官网更新公告、活动、商城与版本情报。" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<!-- 顶部导航 -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="枫叶情报站首页">
+      <span class="brand-mark">🍁</span>
+      <span class="brand-text">枫叶情报站<small>GMS 中文资讯</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航"></nav>
+    <div class="header-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="搜索">🔍</button>
+      <a class="official-link" href="https://www.nexon.com/maplestory/news" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar" hidden>
+    <input type="search" id="searchInput" placeholder="搜索资讯标题、关键词…" autocomplete="off" />
+    <button id="searchClose" aria-label="关闭搜索">✕</button>
+  </div>
+</header>
+
+<!-- 顶部横幅 -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge">GMS · 国际服情报</span>
+      <h1>冒险岛国际服<br /><em>最新资讯</em>，中文速递</h1>
+      <p>自动同步 Nexon 官网公告，第一时间带来版本更新、活动、商城与开发者备忘录的中文解读。</p>
+      <div class="hero-meta">
+        <span id="heroCount">— 条资讯</span>
+        <span class="dot">·</span>
+        <span id="heroUpdated">更新于 —</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="leaf leaf-1">🍁</div>
+      <div class="leaf leaf-2">🍃</div>
+      <div class="maple-orbit"><span>MapleStory</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 焦点资讯 -->
+<section class="section featured-section" id="featuredSection">
+  <div class="section-head">
+    <h2><span class="section-icon">★</span> 焦点资讯</h2>
+    <span class="section-sub">重点更新与公告</span>
+  </div>
+  <div class="featured-grid" id="featuredGrid"></div>
+</section>
+
+<!-- 资讯列表 -->
+<section class="section news-section" id="newsSection">
+  <div class="section-head">
+    <h2><span class="section-icon">📰</span> 全部资讯</h2>
+    <div class="filter-chips" id="filterChips"></div>
+  </div>
+  <div class="list-head">
+    <span>标题</span><span>分类</span><span>日期</span>
+  </div>
+  <div class="news-list" id="newsList"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<!-- 侧边/底部信息 -->
+<section class="section info-strip">
+  <div class="info-card">
+    <span class="info-icon">ℹ️</span>
+    <div>
+      <h3>关于本站</h3>
+      <p>本站非官方，资讯原文来自 Nexon 冒险岛国际服官网，由自动脚本抓取并翻译为中文，供中文玩家快速浏览。请以官网原文为准。</p>
+    </div>
+  </div>
+  <div class="info-card">
+    <span class="info-icon">🔄</span>
+    <div>
+      <h3>如何更新</h3>
+      <p>运行 <code>scripts/fetch_news.py</code> 即可重新抓取官网并翻译最新资讯，翻译结果带缓存，重复运行不重复扣费。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>枫叶情报站 · GMS 中文资讯 — 非官方粉丝站，版权归 Nexon 所有</p>
+  <p><a href="https://www.nexon.com/maplestory/news" target="_blank" rel="noopener">查看官网原文 ↗</a></p>
+</footer>
+
+<script src="data/news.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

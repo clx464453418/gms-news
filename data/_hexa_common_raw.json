@@ -1,0 +1,70 @@
+[
+ {
+  "id": "sol-janus",
+  "type": "common",
+  "category": "common",
+  "label": "Sol Janus",
+  "skills": [
+   {
+    "label": "Sol Janus",
+    "imagePaths": [
+     "/hexa/common/common/sol-janus/1-1-sol_janus.png"
+    ]
+   },
+   {
+    "label": "Sol Janus: Dusk",
+    "imagePaths": [
+     "/hexa/common/common/sol-janus/2-1-sol_janus_dusk.png"
+    ]
+   },
+   {
+    "label": "Sol Janus: Dawn",
+    "imagePaths": [
+     "/hexa/common/common/sol-janus/3-1-sol_janus_dawn.png"
+    ]
+   }
+  ],
+  "imagePath": "/hexa/common/common/sol-janus/1-1-sol_janus.png"
+ },
+ {
+  "id": "sol-hecate",
+  "type": "common",
+  "category": "common",
+  "label": "Sol Hecate",
+  "skills": [
+   {
+    "label": "Sol Hecate",
+    "imagePaths": [
+     "/hexa/common/common/sol-hecate/1-1-sol_hecate.png",
+     "/hexa/common/common/sol-hecate/1-2-sol_hecate_-2.png",
+     "/hexa/common/common/sol-hecate/1-3-sol_hecate_-3.png"
+    ]
+   },
+   {
+    "label": "Sol Hecate: Styx",
+    "imagePaths": [
+     "/hexa/common/common/sol-hecate/2-1-sol_hecate_styx.png"
+    ]
+   },
+   {
+    "label": "Sol Hecate: Charon",
+    "imagePaths": [
+     "/hexa/common/common/sol-hecate/3-1-sol_hecate_charon.png"
+    ]
+   },
+   {
+    "label": "Sol Hecate: Phlegethon",
+    "imagePaths": [
+     "/hexa/common/common/sol-hecate/4-1-sol_hecate_phlegethon.png"
+    ]
+   },
+   {
+    "label": "Sol Hecate: Pactum",
+    "imagePaths": [
+     "/hexa/common/common/sol-hecate/5-1-sol_hecate_pactum.png"
+    ]
+   }
+  ],
+  "imagePath": "/hexa/common/common/sol-hecate/1-1-sol_hecate.png"
+ }
+]

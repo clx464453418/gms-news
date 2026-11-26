@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HEXA 六转技能规划器 · 枫叶情报站</title>
+<meta name="description" content="冒险岛国际服 HEXA 六转技能加点规划器：54 职业技能节点、材料成本计算、每日碎片估算完成日期、本地存档。" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/hexa.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">🍁</span>
+      <span class="brand-text"><strong>枫叶情报站</strong><small>GMS 中文资讯</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="index.html#newsSection" class="nav-link">资讯</a>
+      <a href="hexa.html" class="nav-link nav-hexa active">HEXA 规划器</a>
+    </nav>
+    <div class="header-actions">
+      <a class="official-link" href="https://www.nexon.com/maplestory/news" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="hexa-wrap">
+  <!-- Hero -->
+  <section class="hexa-hero">
+    <div class="hexa-hero-text">
+      <div class="hexa-badge">HEXA MATRIX · 六转规划器</div>
+      <h1>规划你的六转技能路线</h1>
+      <p>选择职业、填入当前等级与目标等级，自动计算所需索尔艾尔达与碎片，并估算完成日期。进度保存在本机浏览器，下次打开继续。</p>
+      <div class="hexa-hero-stats">
+        <span><strong id="statClasses">54</strong> 个职业</span>
+        <span><strong id="statNodes">—</strong> 个技能节点</span>
+        <span>数据依据公开 HEXA 规则，仅供参考</span>
+      </div>
+    </div>
+    <div class="hexa-hero-art" aria-hidden="true"><div class="hexa-orb"></div></div>
+  </section>
+
+  <!-- 选择职业 -->
+  <section class="hexa-panel" id="classPanel">
+    <div class="hexa-step-title"><span class="step-num">1</span> 选择职业</div>
+    <div class="hexa-class-controls">
+      <div class="hexa-tabs" id="jobTabs"></div>
+      <input type="search" id="classSearch" class="hexa-search" placeholder="搜索职业（中文或英文）…" />
+    </div>
+    <div class="hexa-class-grid" id="classGrid"></div>
+  </section>
+
+  <!-- 节点规划 -->
+  <section class="hexa-panel" id="planPanel" hidden>
+    <div class="hexa-plan-head">
+      <div class="hexa-step-title"><span class="step-num">2</span> 设置目标等级 <span class="hexa-current-class" id="currentClass"></span></div>
+      <button class="hexa-btn ghost" id="changeClass">← 换职业</button>
+    </div>
+
+    <div class="hexa-toolbar">
+      <label>目标等级批量设置：
+        <select id="bulkTarget" class="hexa-select">
+          <option value="">不批量设置</option>
+          <option value="10">全设 10 级（阶段节点）</option>
+          <option value="20">全设 20 级</option>
+          <option value="30">全设 30 级（满级）</option>
+        </select>
+      </label>
+      <button class="hexa-btn ghost" id="resetLevels">清空等级</button>
+      <button class="hexa-btn ghost" id="loadPreset">一键全 30 级</button>
+      <button class="hexa-btn" id="genRoute">HEXA 推荐路线</button>
+    </div>
+
+    <div class="hexa-node-groups" id="nodeGroups"></div>
+
+    <!-- 升级路线 -->
+    <section class="hexa-route" id="routePanel" hidden>
+      <div class="hexa-route-head">
+        <div>
+          <h2>HEXA 推荐路线 <span class="route-rev" id="routeRev"></span></h2>
+          <p>按推荐顺序逐个技能加点，右上角数字是该步目标等级。数据参考 MapleScouter，由 MapleIsland 适配；点格子查看资源消耗。</p>
+        </div>
+        <div class="hexa-route-actions">
+          <label class="route-toggle"><input type="checkbox" id="routeShowDone" /> 显示已完成</label>
+          <button class="hexa-btn ghost small" id="routeRegen">重置路线</button>
+          <button class="hexa-btn ghost small" id="routeApply">应用到等级表</button>
+        </div>
+      </div>
+      <div class="rec-layout">
+        <ol class="rec-grid" id="routeGrid"></ol>
+        <aside class="rec-detail" id="routeDetail"></aside>
+      </div>
+      <div class="hexa-route-sum" id="routeSum"></div>
+    </section>
+
+    <!-- 材料汇总 -->
+    <div class="hexa-summary" id="summary">
+      <div class="hexa-summary-head"><h2>材料汇总</h2><span id="summaryCount"></span></div>
+      <div class="hexa-summary-grid">
+        <div class="hexa-stat-card">
+          <div class="hexa-stat-label">索尔艾尔达（大核）</div>
+          <div class="hexa-stat-value" id="sumErda">0</div>
+        </div>
+        <div class="hexa-stat-card">
+          <div class="hexa-stat-label">索尔艾尔达碎片（小核）</div>
+          <div class="hexa-stat-value" id="sumFrag">0</div>
+        </div>
+        <div class="hexa-stat-card">
+          <div class="hexa-stat-label">预计完成天数</div>
+          <div class="hexa-stat-value" id="sumDays">—</div>
+          <div class="hexa-stat-sub" id="sumDate"></div>
+        </div>
+      </div>
+      <div class="hexa-rate-row">
+        <label>每日碎片获取：
+          <input type="number" id="dailyFrag" min="0" max="1000" value="50" class="hexa-input small" />
+          <span class="hexa-hint">（日常任务约 12 + 刷怪掉落，按自己情况填）</span>
+        </label>
+        <label>已有碎片库存：
+          <input type="number" id="ownedFrag" min="0" max="999999" value="0" class="hexa-input small" />
+        </label>
+      </div>
+      <div class="hexa-summary-note">成本按公开 HEXA 规则分段估算（1-10 / 11-20 / 21-30 级消耗递增），实际消耗可能因版本调整而变化，请以游戏内为准。</div>
+    </div>
+  </section>
+
+  <section class="hexa-disclaimer">
+    <strong>数据来源与声明</strong>
+    <p>职业与技能节点结构参考 <a href="https://mapleisland.app/hexa" target="_blank" rel="noopener">MapleIsland HEXA 计算器</a>（非官方粉丝工具）；成本依据公开 HEXA Matrix 规则整理。本站为非官方中文资讯站，数据仅供参考，准确数值请以 Nexon 官网及游戏内为准。进度仅保存在你的浏览器本地，不会上传。</p>
+  </section>
+</main>
+
+<script src="data/hexa.js"></script>
+<script src="data/hexa_routes.js"></script>
+<script src="assets/js/hexa.js"></script>
+</body>
+</html>

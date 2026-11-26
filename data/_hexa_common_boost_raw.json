@@ -1,0 +1,147 @@
+[
+ {
+  "id": "hexa-blitz-shield",
+  "label": "HEXA Blitz Shield",
+  "classIds": [
+   "hero",
+   "paladin",
+   "dark-knight"
+  ],
+  "imagePath": "/hexa/common/common/hexa-blitz-shield/1-1-hexa-blitz-shield.png"
+ },
+ {
+  "id": "hexa-arcane-overdrive",
+  "label": "HEXA Arcane Overdrive",
+  "classIds": [
+   "arch-mage-fire-poison",
+   "arch-mage-ice-lightning",
+   "bishop"
+  ],
+  "imagePath": "/hexa/common/common/hexa-arcane-overdrive/1-1-hexa-arcane-overdrive.png"
+ },
+ {
+  "id": "hexa-fury-of-the-wild",
+  "label": "HEXA Fury of the Wild",
+  "classIds": [
+   "bow-master",
+   "marksman",
+   "pathfinder"
+  ],
+  "imagePath": "/hexa/common/common/hexa-fury-of-the-wild/1-1-hexa-fury-of-the-wild.png"
+ },
+ {
+  "id": "hexa-shadow-walker",
+  "label": "HEXA Shadow Walker",
+  "classIds": [
+   "night-lord",
+   "shadower",
+   "dual-blade"
+  ],
+  "imagePath": "/hexa/common/common/hexa-shadow-walker/1-1-hexa-shadow-walker.png"
+ },
+ {
+  "id": "hexa-pirates-banner",
+  "label": "HEXA Pirate's Banner",
+  "classIds": [
+   "buccaneer",
+   "corsair",
+   "cannoneer"
+  ],
+  "imagePath": "/hexa/common/common/hexa-pirates-banner/1-1-hexa-pirates-banner.png"
+ },
+ {
+  "id": "hexa-phalanx-charge",
+  "label": "HEXA Phalanx Charge",
+  "classIds": [
+   "wind-archer",
+   "dawn-warrior",
+   "night-walker",
+   "blaze-wizard",
+   "thunder-breaker",
+   "mihile"
+  ],
+  "imagePath": "/hexa/common/common/hexa-phalanx-charge/1-1-hexa-phalanx-charge.png"
+ },
+ {
+  "id": "hexa-freuds-wisdom",
+  "label": "HEXA Freud's Wisdom",
+  "classIds": [
+   "mercedes",
+   "aran",
+   "phantom",
+   "luminous",
+   "evan",
+   "shade"
+  ],
+  "imagePath": "/hexa/common/common/hexa-freuds-wisdom/1-1-hexa-freuds-wisdom.png"
+ },
+ {
+  "id": "hexa-resistance-infantry",
+  "label": "HEXA Resistance Infantry",
+  "classIds": [
+   "wild-hunter",
+   "battle-mage",
+   "mechanic",
+   "blaster",
+   "xenon"
+  ],
+  "imagePath": "/hexa/common/common/hexa-resistance-infantry/1-1-hexa-resistance-infantry.png"
+ },
+ {
+  "id": "hexa-defender-of-the-demon",
+  "label": "HEXA Defender of the Demon",
+  "classIds": [
+   "demon-avenger",
+   "demon-slayer"
+  ],
+  "imagePath": "/hexa/common/common/hexa-defender-of-the-demon/1-1-hexa-defender-of-the-demon.png"
+ },
+ {
+  "id": "hexa-might-of-the-nova",
+  "label": "HEXA Might of the Nova",
+  "classIds": [
+   "kaiser",
+   "angelic-buster",
+   "cadena",
+   "kain"
+  ],
+  "imagePath": "/hexa/common/common/hexa-might-of-the-nova/1-1-hexa-might-of-the-nova.png"
+ },
+ {
+  "id": "hexa-transcendent",
+  "label": "HEXA Transcendent",
+  "classIds": [
+   "zero"
+  ],
+  "imagePath": "/hexa/common/common/hexa-transcendent/1-1-hexa-transcendent.png"
+ },
+ {
+  "id": "hexa-afterimage-of-the-otherworld",
+  "label": "HEXA Afterimage of the Otherworld",
+  "classIds": [
+   "kinesis"
+  ],
+  "imagePath": "/hexa/common/common/hexa-afterimage-of-the-otherworld/1-1-hexa-afterimage-of-the-otherworld.png"
+ },
+ {
+  "id": "hexa-conversion-overdrive",
+  "label": "HEXA Conversion Overdrive",
+  "classIds": [
+   "illium",
+   "ark",
+   "adele",
+   "khali"
+  ],
+  "imagePath": "/hexa/common/common/hexa-conversion-overdrive/1-1-hexa-conversion-overdrive.png"
+ },
+ {
+  "id": "hexa-lotus-flower",
+  "label": "HEXA Lotus Flower",
+  "classIds": [
+   "hoyoung",
+   "lara",
+   "ren"
+  ],
+  "imagePath": "/hexa/common/common/hexa-lotus-flower/1-1-hexa-lotus-flower.png"
+ }
+]
