@@ -137,6 +137,19 @@ button { font-family: inherit; cursor: pointer; }
 .section-sub { font-size: 13px; color: var(--text-3); }
 
 /* ---------- Featured cards ---------- */
+.start-section { padding-top: 32px; }
+.start-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.start-card {
+  min-height: 190px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start;
+  background: linear-gradient(145deg, #fff 0%, #fffaf7 100%); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); transition: .2s;
+}
+.start-card:hover { transform: translateY(-3px); border-color: #f1b5a8; box-shadow: var(--shadow-hover); }
+.start-step { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.start-card h3 { margin: 10px 0 6px; font-size: 16px; }
+.start-card p { margin: 0 0 14px; color: var(--text-2); font-size: 12px; line-height: 1.75; }
+.start-link { margin-top: auto; color: var(--accent); font-size: 12px; font-weight: 700; }
+.start-card:focus-visible { outline: 3px solid rgba(232, 69, 44, .35); outline-offset: 3px; }
 .featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .feature-card {
   background: var(--surface); border-radius: var(--radius); overflow: hidden;
@@ -472,6 +485,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  .start-grid { grid-template-columns: 1fr; }
+  .start-card { min-height: 0; }
   .featured-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(3, 1fr); }
   .article-layout { grid-template-columns: 1fr; }
