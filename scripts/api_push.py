@@ -27,7 +27,21 @@ BRANCH = "main"
 API = "https://api.github.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(__file__).parent / "_github_blob_cache.json"
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
+def read_token():
+    """优先读进程环境变量；读不到再从 Windows 用户级环境变量（注册表）兜底。
+    这样 setx 一次之后，新开的终端直接跑脚本即可，无需每次传 token。"""
+    t = os.environ.get("GITHUB_TOKEN", "")
+    if t:
+        return t
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            return winreg.QueryValueEx(k, "GITHUB_TOKEN")[0]
+    except Exception:
+        return ""
+
+
+TOKEN = read_token()
 MSG = sys.argv[1] if len(sys.argv) > 1 else "feat: update news, guides and reading experience"
 
 if not TOKEN:
