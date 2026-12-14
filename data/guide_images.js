@@ -1,5 +1,12 @@
 /* 攻略配图清单：官网原图，见 source/article 溯源 */
 window.GUIDE_IMAGES = {
+  "boss-progression": [
+    { "src": "assets/img/guide/bosses/zakum.png", "caption": "扎昆 · 初期 BOSS 练习", "source": "MapleStory Wiki", "origin": "https://maplestorywiki.net/w/Zakum" },
+    { "src": "assets/img/guide/bosses/lotus.png", "caption": "斯乌 · 五转后阶段目标", "source": "MapleStory Wiki", "origin": "https://maplestorywiki.net/w/Lotus" },
+    { "src": "assets/img/guide/bosses/lucid.png", "caption": "露西德 · 神秘河阶段", "source": "MapleStory Wiki", "origin": "https://maplestorywiki.net/w/Lucid" },
+    { "src": "assets/img/guide/bosses/will.png", "caption": "威尔 · 镜像机制练习", "source": "MapleStory Wiki", "origin": "https://maplestorywiki.net/w/Will" },
+    { "src": "assets/img/guide/bosses/seren.png", "caption": "被选中的赛伦 · Grandis 阶段", "source": "MapleStory Wiki", "origin": "https://maplestorywiki.net/w/Chosen_Seren" }
+  ],
   "quanah": {
     "src": "assets/img/guide/quanah.png",
     "caption": "Quanah 活动世界官方宣传图",

@@ -53,6 +53,10 @@
 .guide-pic.icon { display: flex; align-items: center; gap: 12px; }
 .guide-pic.icon img { width: 60px; height: 60px; flex: 0 0 60px; object-fit: contain; padding: 6px; border-radius: 10px; margin: 0; }
 .guide-pic.icon figcaption { margin-top: 0; }
+.guide-pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.guide-pic-grid .boss-pic { min-width: 0; margin: 0; padding: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.guide-pic-grid .boss-pic img { width: 100%; height: 132px; object-fit: contain; border: 0; background: transparent; }
+.guide-pic-grid .boss-pic figcaption { margin-top: 5px; text-align: center; }
 /* 职业资料速查 */
 .guide-cat-divider { font-size: 11px; color: var(--text-3); padding: 12px 8px 5px; border-top: 1px solid var(--line); margin-top: 8px; }
 .guide-cat-class { border-color: var(--accent); }

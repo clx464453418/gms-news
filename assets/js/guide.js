@@ -19,15 +19,17 @@
   var cats = data.categories || [];
   var catMap = {};
   cats.forEach(function (c) { catMap[c.key] = c; });
-  // 主题聚合：把同主题攻略排在一起（跨分类），避免"第一个和 Q 区相关的隔了老远"
+  // 按角色成长顺序排列：基础与练级 → 养成系统 → 进阶副本 → 周常活动 → 限时世界。
+  // Q 区是限时赛季内容，放在长期攻略之后，避免新玩家误以为它是入坑起点。
   var THEMES = [
-    { key: 'quanah', name: 'Q 区 · Quanah 活动世界', ids: ['quanah', 'quanah-roadmap', 'quanah-1500', 'gem-socket-starforce'] },
-    { key: 'sunny', name: '阳光周日与灵魂', ids: ['sunny-sunday', 'magnificent-soul'] },
+    { key: 'boss-path', name: '按等级推进的 BOSS 路线', ids: ['boss-progression'] },
+    { key: 'gear', name: '装备与角色养成', ids: ['equipment-preset', 'star-core-restoration', 'traits-priority', 'hyper-stats-275', 'whisper-crystal'] },
     { key: 'grind', name: '刷怪与练级效率', ids: ['grind-270'] },
     { key: 'familiar', name: '怪怪卡系统', ids: ['familiar-slots', 'familiar-sets', 'familiar-points'] },
     { key: 'drop', name: '掉率与刷钱', ids: ['drop-rate', 'drop-cap-60', 'five-meso-three-drop', 'opening-bottle'] },
-    { key: 'gear', name: '装备与养成', ids: ['equipment-preset', 'star-core-restoration', 'whisper-crystal', 'traits-priority', 'hyper-stats-275'] },
-    { key: 'genesis', name: '创世武器与副本', ids: ['genesis-pass', 'genesis-unlock', 'cw-genesis-speed', 'epic-dungeons'] }
+    { key: 'genesis', name: '进阶 BOSS、创世武器与副本', ids: ['epic-dungeons', 'genesis-pass', 'genesis-unlock', 'cw-genesis-speed'] },
+    { key: 'sunny', name: '每周活动与灵魂', ids: ['sunny-sunday', 'magnificent-soul'] },
+    { key: 'quanah', name: '限时赛季 · Q 区（Quanah）', ids: ['quanah', 'quanah-roadmap', 'quanah-1500', 'gem-socket-starforce'] }
   ];
   var activeCat = 'all';
   var query = '';
@@ -98,6 +100,12 @@
   function pictureHtml(it) {
     var pic = pics[it.id];
     if (!pic) return '';
+    if (Array.isArray(pic)) {
+      return '<div class="guide-pic-grid">' + pic.map(function (p) {
+        return '<figure class="guide-pic boss-pic"><img src="' + esc(p.src) + '" alt="' + esc(p.caption) + '" loading="lazy" />' +
+          '<figcaption>' + esc(p.caption) + ' <span>· 图源：' + esc(p.source || 'MapleStory Wiki') + '</span></figcaption></figure>';
+      }).join('') + '</div>';
+    }
     var kind = widePics[it.id] ? ' wide' : (tallPics[it.id] ? ' tall' : ' icon');
     return '<figure class="guide-pic' + kind + '">' +
       '<img src="' + esc(pic.src) + '" alt="' + esc(pic.caption) + '" title="' + esc(pic.caption) + '" loading="lazy" />' +
