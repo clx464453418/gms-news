@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>解封进度计算器 · GMS 国际服中文资讯</title>
+<meta name="description" content="创世解封 / 命运解封 / 命运副手进度计算器：按 BOSS 难度、队伍人数与通行证推算每周点数、预计解封日期与逐周日历预览。" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/liberation.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="枫叶情报站首页">
+      <span class="brand-mark">🍁</span>
+      <span class="brand-text">枫叶情报站<small>GMS 中文资讯</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="index.html#newsSection" class="nav-link">资讯</a>
+      <a href="sunny.html" class="nav-link nav-sunny">幸运周日</a>
+      <a href="hexa.html" class="nav-link nav-hexa">HEXA 规划器</a>
+      <a href="guide.html" class="nav-link nav-guide">攻略集</a>
+    </nav>
+    <div class="header-actions">
+      <a class="official-link" href="https://www.nexon.com/maplestory/news" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="lib-main" id="libMain">
+  <section class="lib-hero">
+    <div class="lib-hero-copy">
+      <span class="lib-badge">🗡️ 玩家工具 · 本地计算</span>
+      <h1>解封进度<em>计算器</em></h1>
+      <p>创世、命运、命运副手三条解封路线：选好 BOSS 难度与队伍人数，立刻算出每周点数、预计解封日期和逐周日历。</p>
+      <p class="lib-hero-note">设置只保存在本机浏览器，刷新不丢；不需要登录，也不会上传任何数据。</p>
+    </div>
+    <div class="lib-hero-card">
+      <div class="lib-hero-card-label">当前方案</div>
+      <strong id="heroMode">创世解封</strong>
+      <span id="heroTarget">目标 6,500 痕迹</span>
+    </div>
+  </section>
+
+  <div class="lib-tabs" id="modeTabs" role="tablist" aria-label="解封类型">
+    <button type="button" class="lib-tab active" data-mode="genesis" role="tab" aria-selected="true">🗡️ 创世解封</button>
+    <button type="button" class="lib-tab" data-mode="destiny" role="tab" aria-selected="false">🌑 命运解封</button>
+    <button type="button" class="lib-tab" data-mode="astra" role="tab" aria-selected="false">💠 命运副手</button>
+  </div>
+
+  <div class="lib-layout">
+    <!-- 左侧：设置 -->
+    <aside class="lib-card lib-settings" aria-label="计算设置">
+      <div class="lib-card-head">
+        <h2>设置</h2>
+        <button type="button" class="lib-link-btn" id="resetBtn">重置 ↺</button>
+      </div>
+
+      <div class="lib-field-row">
+        <div class="lib-field">
+          <label for="startDate">开始日期</label>
+          <input type="date" id="startDate" />
+        </div>
+        <div class="lib-field">
+          <label for="heldPoints">已持有点数</label>
+          <input type="number" id="heldPoints" min="0" step="1" value="0" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="lib-field" id="taskField">
+        <label for="currentTask">当前关卡</label>
+        <select id="currentTask"></select>
+      </div>
+
+      <label class="lib-check lib-pass" id="passField">
+        <input type="checkbox" id="passOn" />
+        <span>使用创世通行证 <b>点数 ×3</b></span>
+      </label>
+
+      <div class="lib-daily" id="dailyBox" hidden>
+        <h3>每日碎片任务 <small>勾选你每天会做的</small></h3>
+        <div class="lib-daily-grid" id="dailyList"></div>
+        <div class="lib-field">
+          <label for="heldFragments">已持有碎片</label>
+          <input type="number" id="heldFragments" min="0" step="1" value="0" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="lib-boss-head">
+        <h3>本周 BOSS</h3>
+        <button type="button" class="lib-link-btn" id="toggleAllBtn">全部标为已清</button>
+      </div>
+      <p class="lib-hint" id="bossHint">未标记「已清」的 BOSS 会计入每周点数；队伍人数会平分痕迹。</p>
+      <div class="lib-boss-list" id="bossList"></div>
+    </aside>
+
+    <!-- 右侧：结果 -->
+    <section class="lib-result" aria-label="计算结果">
+      <div class="lib-card lib-result-hero">
+        <div>
+          <span class="lib-kicker">预计解封日期</span>
+          <strong id="finishDate">—</strong>
+          <span class="lib-finish-sub" id="finishSub">设置 BOSS 后自动计算</span>
+        </div>
+        <div class="lib-weeks" id="weeksBadge">—</div>
+      </div>
+
+      <div class="lib-card">
+        <div class="lib-progress-head">
+          <span id="progressLabel">解封进度</span>
+          <strong id="progressPct">0%</strong>
+        </div>
+        <div class="lib-progress-bar"><i id="progressFill"></i></div>
+        <div class="lib-progress-sub" id="progressSub"></div>
+        <div class="lib-progress-bar lib-progress-frag" id="fragBarBox" hidden><i id="fragFill"></i></div>
+        <div class="lib-progress-sub" id="fragSub" hidden></div>
+      </div>
+
+      <div class="lib-stats" id="statsGrid"></div>
+
+      <div class="lib-card lib-calendar">
+        <div class="lib-card-head">
+          <h2>逐周预览</h2>
+          <span class="lib-calendar-note">按开始日期每 7 天推算</span>
+        </div>
+        <div class="lib-cal-list" id="calList"></div>
+      </div>
+
+      <div class="lib-card lib-guide-link">
+        <strong>想看解封门槛和战力要求？</strong>
+        <a href="guide.html">打开攻略集 · CW 创世通行证 →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="lib-note">
+    <h3>数据说明</h3>
+    <p id="disclaimer"></p>
+    <p>每周点数按「BOSS 痕迹 × 通行证倍率 ÷ 队伍人数」四舍五入估算；创世/命运模式每 4 周额外计入一次月BOSS 点数。命运副手还会计入每日碎片任务与极限难度掉落的券。</p>
+    <p>实际游戏以周四重置的周常节奏为准，本站按开始日期起每 7 天做一个周期，日期仅供规划参考。</p>
+  </section>
+</main>
+
+<footer class="lib-footer">
+  <p>枫叶情报站 · 非官方玩家站点 · 解封数据来源见页面说明，实际数值以游戏内为准。</p>
+</footer>
+
+<script src="data/liberation.js"></script>
+<script src="assets/js/liberation.js"></script>
+</body>
+</html>

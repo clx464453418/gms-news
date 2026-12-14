@@ -61,12 +61,59 @@
   <div class="featured-grid" id="featuredGrid"></div>
 </section>
 
+<!-- 功能快捷入口 -->
+<section class="section quick-section" id="quickSection">
+  <div class="section-head">
+    <h2><span class="section-icon">🧭</span> 玩家工具</h2>
+    <span class="section-sub">攻略 · 规划 · 活动</span>
+  </div>
+  <div class="quick-grid">
+    <a class="quick-card quick-guide" href="guide.html">
+      <span class="quick-icon">📖</span>
+      <div class="quick-body">
+        <h3>GMSR 中文攻略集 <span class="quick-badge">NEW</span></h3>
+        <p>整理自社区问答：Q 区、加点、掉率、怪怪卡、创世武器等 17 篇机制攻略，分类浏览与搜索。</p>
+        <span class="quick-go">进入攻略集 →</span>
+      </div>
+    </a>
+    <a class="quick-card" href="hexa.html">
+      <span class="quick-icon">✨</span>
+      <div class="quick-body">
+        <h3>HEXA 六转规划器</h3>
+        <p>54 职业、技能图标、材料成本与每日碎片估算，输入等级自动算完成日期，本地存档。</p>
+        <span class="quick-go">开始规划 →</span>
+      </div>
+    </a>
+    <a class="quick-card" href="sunny.html">
+      <span class="quick-icon">☀️</span>
+      <div class="quick-body">
+        <h3>幸运周日日程</h3>
+        <p>实时倒计时、本周福利中文整理、往期归档与日历提醒，不错过每周日。</p>
+        <span class="quick-go">查看日程 →</span>
+      </div>
+    </a>
+    <a class="quick-card quick-lib" href="liberation.html">
+      <span class="quick-icon">🗡️</span>
+      <div class="quick-body">
+        <h3>解封进度计算器 <span class="quick-badge">NEW</span></h3>
+        <p>创世 / 命运 / 命运副手：按 BOSS 难度、队伍人数与通行证推算每周点数、解封日期和逐周日历。</p>
+        <span class="quick-go">开始计算 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 <!-- 资讯列表 -->
 <section class="section news-section" id="newsSection">
   <div class="section-head">
     <h2><span class="section-icon">📰</span> 全部资讯</h2>
-    <div class="filter-chips" id="filterChips"></div>
+    <div class="list-tools">
+      <label class="month-picker">月份 <select id="monthFilter" aria-label="按月份归档筛选"></select></label>
+      <button class="read-reset" id="readReset" type="button">清除已读</button>
+    </div>
   </div>
+  <div class="filter-chips" id="filterChips"></div>
+  <div class="result-count" id="resultCount"></div>
   <div class="list-head">
     <span>标题</span><span>分类</span><span>日期</span>
   </div>

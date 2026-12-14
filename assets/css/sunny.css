@@ -1,0 +1,174 @@
+/* ===== 幸运周日页面 ===== */
+.sunny-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+}
+
+/* Hero：左标题 + 右卡片 */
+.sunny-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 430px);
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 72px;
+}
+.sunny-hero-copy h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  font-weight: 900;
+  color: var(--text);
+  margin: 18px 0 18px;
+}
+.sunny-hero-copy h1 em { color: var(--accent); font-style: normal; }
+.sunny-hero-copy > p {
+  font-size: 16px; line-height: 1.75; color: var(--text-2); max-width: 460px; margin: 0 0 28px;
+}
+.sunny-badge {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: var(--accent); background: var(--accent-soft); padding: 7px 13px; border-radius: 7px;
+}
+.sunny-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary, .btn-ghost {
+  border-radius: 9px; padding: 11px 20px; font-size: 14px; font-weight: 700; transition: .18s;
+}
+.btn-primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-ghost { border: 1px solid var(--line-strong, #dfe4ec); background: var(--surface); color: var(--text); }
+.btn-ghost:hover { background: var(--surface-2); }
+.sunny-source { margin-top: 22px !important; font-size: 12px !important; color: var(--text-3) !important; }
+.sunny-source a { color: var(--accent); text-decoration: none; }
+.sunny-source a:hover { text-decoration: underline; }
+
+/* 下期卡片 */
+.sunny-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line, #e8ebf1);
+  border-radius: 14px;
+  padding: 26px 28px 28px;
+  box-shadow: 0 12px 40px rgba(31, 39, 51, .06);
+}
+.sunny-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.sunny-sun {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(145deg, #fff3b0, #ffd84d);
+  display: flex; align-items: center; justify-content: center; font-size: 25px;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.05);
+}
+.sunny-tag {
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--text-3);
+  background: var(--surface-2); padding: 6px 10px; border-radius: 6px; text-transform: uppercase;
+}
+.sunny-card-date { font-size: 25px; font-weight: 800; color: var(--text); letter-spacing: -.5px; margin: 0 0 4px; }
+.sunny-card-local { font-size: 12px; color: var(--text-3); font-weight: 600; margin: 0 0 20px; }
+
+/* 倒计时 */
+.sunny-countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+.sunny-cd-box {
+  background: var(--surface-2); border-radius: 9px; padding: 11px 6px 8px; text-align: center;
+}
+.sunny-cd-num {
+  font-size: 27px; font-weight: 800; line-height: 1.1; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sunny-cd-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--text-3); text-transform: uppercase; margin-top: 3px; }
+.sunny-cd-live .sunny-cd-num { color: var(--accent); }
+
+/* 特权列表 */
+.sunny-perks { list-style: none; margin: 0 0 20px; padding: 0; }
+.sunny-perks li {
+  display: flex; align-items: center; gap: 10px; padding: 9px 0;
+  font-size: 14px; font-weight: 700; color: var(--text-2); line-height: 1.35;
+  border-bottom: 1px solid var(--line, #eef0f4);
+}
+.sunny-perks li:last-child { border-bottom: none; }
+.sunny-perk-icon { font-size: 16px; flex: none; width: 20px; text-align: center; }
+.sunny-perk-note { color: var(--text-3); font-size: 11px; margin-left: 2px; cursor: help; }
+.sunny-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sunny-card-actions a {
+  text-align: center; padding: 11px 8px; border-radius: 9px; font-size: 13px; font-weight: 700;
+  text-decoration: none; transition: .18s;
+}
+.sunny-card-actions .primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.sunny-card-actions .primary:hover { background: var(--accent-dark); }
+.sunny-card-actions .ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong, #dfe4ec); }
+.sunny-card-actions .ghost:hover { background: var(--surface-2); }
+
+/* 区块 */
+.sunny-section { margin-bottom: 56px; }
+.sunny-section-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-bottom: 2px solid var(--text); padding-bottom: 12px; margin-bottom: 4px;
+}
+.sunny-section-head h2 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -.3px; }
+.sunny-section-note { font-size: 12px; color: var(--text-3); font-weight: 600; }
+.sunny-count { font-size: 13px; color: var(--text-3); font-weight: 600; }
+.sunny-toggle {
+  border: none; background: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer;
+  padding: 6px 10px; border-radius: 7px;
+}
+.sunny-toggle:hover { background: var(--accent-soft); }
+
+/* 日期行 */
+.sunny-row {
+  display: grid; grid-template-columns: 90px 1fr; gap: 24px;
+  padding: 22px 0; border-bottom: 1px solid var(--line, #e8ebf1);
+}
+.sunny-row:last-child { border-bottom: none; }
+.sunny-row-date { text-align: left; }
+.sunny-row-month {
+  display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 2px;
+}
+.sunny-row-day {
+  display: block; font-size: 38px; font-weight: 800; line-height: 1; color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sunny-row-week { display: block; font-size: 11px; color: var(--text-3); margin-top: 5px; font-weight: 600; }
+.sunny-row-perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px 20px; }
+.sunny-row-perks li {
+  display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700;
+  color: var(--text-2); line-height: 1.35;
+}
+.sunny-past .sunny-row { padding: 16px 0; }
+.sunny-past .sunny-row-day { font-size: 30px; }
+
+/* 脚注 */
+.sunny-notes {
+  background: var(--surface-2); border-radius: 12px; padding: 20px 24px; margin-bottom: 56px;
+}
+.sunny-notes h3 { font-size: 14px; font-weight: 800; margin: 0 0 12px; }
+.sunny-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sunny-notes li { font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 16px; position: relative; }
+.sunny-notes li::before { content: "*"; position: absolute; left: 2px; color: var(--accent); font-weight: 900; }
+
+/* FAQ */
+.sunny-faq details {
+  border-bottom: 1px solid var(--line, #e8ebf1); padding: 15px 0;
+}
+.sunny-faq details:last-child { border-bottom: none; }
+.sunny-faq summary {
+  cursor: pointer; font-size: 15px; font-weight: 700; color: var(--text); list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.sunny-faq summary::-webkit-details-marker { display: none; }
+.sunny-faq summary::after { content: "+"; font-size: 20px; color: var(--accent); font-weight: 500; flex: none; }
+.sunny-faq details[open] summary::after { content: "−"; }
+.sunny-faq details p { font-size: 14px; line-height: 1.7; color: var(--text-2); margin: 12px 0 0; padding-right: 28px; }
+
+.sunny-footer { text-align: center; padding: 28px 24px 40px; border-top: 1px solid var(--line, #e8ebf1); }
+.sunny-footer p { font-size: 12px; color: var(--text-3); margin: 0; }
+
+@media (max-width: 900px) {
+  .sunny-hero { grid-template-columns: 1fr; gap: 36px; margin-bottom: 52px; }
+  .sunny-hero-card { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .sunny-main { padding: 36px 16px 32px; }
+  .sunny-hero-copy h1 { font-size: 38px; }
+  .sunny-row { grid-template-columns: 1fr; gap: 12px; }
+  .sunny-row-perks { grid-template-columns: 1fr; }
+  .sunny-countdown { gap: 6px; }
+  .sunny-cd-num { font-size: 22px; }
+}

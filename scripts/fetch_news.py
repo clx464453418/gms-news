@@ -24,6 +24,15 @@ from pathlib import Path
 
 import urllib.request
 
+# VBS 启动的控制台是 GBK 编码，print 里的 emoji（✅/⚠️）会抛 UnicodeEncodeError
+# 导致更新「看似跑完却退出码 1」。强制 stdout/stderr 用 UTF-8，写盘本来就是 UTF-8。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            pass
+
 BASE = "https://g.nexonstatic.com/maplestory/cms/v1"
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -253,19 +262,24 @@ def extract_images(raw_html: str, max_images: int = 300) -> list[dict]:
 class _RichBodyExtractor(HTMLParser):
     """把官网正文解析成有序块：标题/段落/列表/图片。
 
-    关键：官网里商品图紧跟在介绍文字之后（同一个 <p> 内 <img> 后是商品名和时长）。
-    纯文本抽取会把图剥掉，导致图片和介绍分离；块级解析能保留这个顺序，
-    让前端图文混排——图片直接出现在它对应的介绍后面。
+    官网图片不只在 <p> 里：商城文章是「<p><img>商品名</p>」，
+    patch notes 则大量出现在 <div>/<span>/<td> 里（界面截图、角色立绘、
+    技能图标等）。本解析器统一按 HTML 原始顺序输出图片块，保证图文混排。
+
+    为避免刷屏，尺寸 <=40px 的小图标（技能图标、徽章）不单独成块。
+    <p> 内的图沿用旧逻辑：图块带紧跟其后的文字作 label（商品名）。
     """
 
     HEAD = {"h1", "h2", "h3", "h4", "h5", "h6"}
     SKIP = {"script", "style", "noscript"}
+    SMALL_ICON_MAX = 40  # <=40px 视为装饰图标，不单独成块
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.blocks: list[dict] = []
         self.stack: list[dict] = []
         self._skip = 0
+        self.pending_imgs: list[dict] = []
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         if tag in self.SKIP:
@@ -279,10 +293,37 @@ class _RichBodyExtractor(HTMLParser):
             src = (d.get("src") or "").strip()
             alt = html_lib.unescape(d.get("alt") or "").strip()
             hay = (src + " " + alt).lower()
-            if src.startswith("http") and not re.search(
-                r"(^|[-_/])icon([-_/.]|$)|icon-|logo|spacer|button|placeholder", hay
-            ) and len(self.stack) >= 2:
-                self.stack[-2]["img"] = {"src": src, "alt": alt}
+            if not (src.startswith("http") and _is_show_image(src, alt)):
+                return
+            try:
+                w = int(d.get("width") or 0)
+                h = int(d.get("height") or 0)
+            except (TypeError, ValueError):
+                w = h = 0
+            # 无尺寸属性的装饰图标也按 alt/路径特征过滤
+            tiny = (w and h and w <= self.SMALL_ICON_MAX and h <= self.SMALL_ICON_MAX) or \
+                (not w and re.search(r"icon|symbol|badge|mark", hay))
+            if tiny:
+                return
+            # <p>/<li> 内的图：挂到该节点，闭合时带文字 label 输出（商城文章）
+            host = next((n for n in reversed(self.stack[:-1]) if n["tag"] in ("p", "li")), None)
+            if host is not None:
+                host["img"] = {"src": src, "alt": alt}
+            else:
+                # div/span/td 里的图（patch notes 主体）：暂存，遇到下一个文字块时按顺序吐出
+                self.pending_imgs.append({"src": src, "alt": alt})
+
+    def _flush_pending(self) -> None:
+        if not self.pending_imgs:
+            return
+        # 去重：同一 src 只留一次
+        seen = {b.get("src") for b in self.blocks if b.get("type") == "img"}
+        for im in self.pending_imgs:
+            if im["src"] in seen:
+                continue
+            seen.add(im["src"])
+            self.blocks.append({"type": "img", **im, "labelEn": ""})
+        self.pending_imgs = []
 
     def handle_endtag(self, tag: str) -> None:
         if tag in self.SKIP:
@@ -298,17 +339,24 @@ class _RichBodyExtractor(HTMLParser):
         txt = re.sub(r"\s+", " ", node["buf"]).strip()
         if tag in self.HEAD:
             if txt:
+                self._flush_pending()
                 self.blocks.append({"type": "h", "level": int(tag[1]), "textEn": txt})
         elif tag == "p":
             if node.get("img") is not None:
+                self._flush_pending()
                 self.blocks.append({"type": "img", **node["img"], "labelEn": txt})
                 if self.stack:
                     self.stack[-1]["p_consumed"] = True
             elif txt:
+                self._flush_pending()
                 self.blocks.append({"type": "p", "textEn": txt})
         elif tag == "li":
             if txt and not node.get("p_consumed"):
+                self._flush_pending()
                 self.blocks.append({"type": "li", "textEn": txt})
+        elif tag == "table":
+            # 表格结尾常紧跟角色立绘/截图，确保吐出
+            self._flush_pending()
 
     def handle_data(self, data: str) -> None:
         if self._skip:
@@ -321,11 +369,12 @@ class _RichBodyExtractor(HTMLParser):
                 n["buf"] += (" " if n["buf"] else "") + t
 
 
-def extract_body_blocks(raw_html: str, max_blocks: int = 800) -> list[dict]:
+def extract_body_blocks(raw_html: str, max_blocks: int = 4000) -> list[dict]:
     """抽取正文有序块（含图片），供前端图文混排。"""
     p = _RichBodyExtractor()
     try:
         p.feed(raw_html or "")
+        p._flush_pending()  # 收尾：吐出末尾还没跟到文字块的图
     except Exception:  # noqa: BLE001
         return []
     blocks = p.blocks[:max_blocks]
@@ -353,10 +402,17 @@ def translate_body_blocks(blocks: list[dict], client, cache: dict) -> list[dict]
     out = []
     for b in blocks:
         if b["type"] == "img":
-            label = zmap.get(b.get("labelEn", "")) if b.get("labelEn") else ""
+            label_en = b.get("labelEn", "")
+            label = zmap.get(label_en) if label_en else ""
             if not label:
-                label = re.sub(r"\b(MapleStory|GMS)\b", "", b.get("alt", ""), flags=re.I).strip() or "资讯配图"
-            out.append({**b, "label": label})
+                alt = b.get("alt", "")
+                # alt 可能是英文文件名/时间戳，清洗后作标签
+                alt = re.sub(r"\.(png|jpg|jpeg|gif|webp)$", "", alt, flags=re.I)
+                alt = re.sub(r"\b(MapleStory|GMS|v\d+|[0-9]{6,})\b", "", alt, flags=re.I)
+                alt = re.sub(r"[-_]+", " ", alt).strip()
+                label = (zmap.get(alt) or alt or "资讯配图")
+            # wide=True 表示无商品名的内容配图（正文大图），前端用通栏样式
+            out.append({**b, "label": label, "wide": not bool(label_en)})
         else:
             out.append({**b, "text": zmap.get(b.get("textEn", ""), b.get("textEn", ""))})
     return out
@@ -659,6 +715,14 @@ def main() -> int:
         "window.GMS_NEWS = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
+    # 后处理：修复无 labelEn 商品图的「英文图注 + 中文商品名」重复。
+    # 必须每次抓取后执行，否则开机自动更新会把历史的 51 处图注修复冲掉。
+    try:
+        from fix_image_labels import main as fix_labels
+        fix_labels()
+    except Exception as e:
+        print(f"⚠️ 图注后处理失败（不影响抓取）: {type(e).__name__}: {e}")
+
     print(f"\n✅ 完成：{OUT_FILE} ({OUT_FILE.stat().st_size // 1024} KB, {len(articles)} 条)")
     print(f"✅ 前端数据：{JS_FILE} ({JS_FILE.stat().st_size // 1024} KB)")
     return 0

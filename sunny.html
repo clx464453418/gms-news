@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>幸运周日日程 · GMS 国际服中文资讯</title>
+<meta name="description" content="GMS 幸运周日（Sunny Sunday）日程表：下期时间、星之力打折、经验加成等福利，附实时倒计时与往期回顾。" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/sunny.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="枫叶情报站首页">
+      <span class="brand-mark">🍁</span>
+      <span class="brand-text">枫叶情报站<small>GMS 中文资讯</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="index.html#newsSection" class="nav-link">资讯</a>
+      <a href="sunny.html" class="nav-link nav-sunny active">幸运周日</a>
+      <a href="hexa.html" class="nav-link nav-hexa">HEXA 规划器</a>
+      <a href="guide.html" class="nav-link nav-guide">攻略集</a>
+    </nav>
+    <div class="header-actions">
+      <a class="official-link" href="https://www.nexon.com/maplestory/news" target="_blank" rel="noopener">官网 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="sunny-main">
+  <!-- Hero 左：标题 / 右：下期卡片 -->
+  <section class="sunny-hero">
+    <div class="sunny-hero-copy">
+      <span class="sunny-badge">GMS · 每周日 UTC</span>
+      <h1>冒险岛国际服<br /><em>幸运周日</em>日程</h1>
+      <p>已公布的 GMS 幸运周日（Sunny Sunday）日期与福利，中文整理。星之力打折、经验加成、破坏率降低……实时倒计时不错过。</p>
+      <div class="sunny-hero-actions">
+        <button class="btn-primary" id="notifyBtn" type="button">🔔 提醒我</button>
+        <button class="btn-ghost" id="shareBtn" type="button">🔗 分享</button>
+      </div>
+      <p class="sunny-source">数据整理自 Nexon 官方补丁说明 · <a id="sourceLink" href="#" target="_blank" rel="noopener">查看来源</a></p>
+    </div>
+    <div class="sunny-hero-card" id="nextCard">
+      <!-- JS 渲染 -->
+    </div>
+  </section>
+
+  <!-- 未来预告 -->
+  <section class="sunny-section" id="upcomingSection">
+    <div class="sunny-section-head">
+      <h2>即将到来的幸运周日</h2>
+      <span class="sunny-section-note">全部时间 00:00–23:59 UTC</span>
+    </div>
+    <div class="sunny-rows" id="upcomingRows"></div>
+  </section>
+
+  <!-- 往期归档 -->
+  <section class="sunny-section" id="pastSection">
+    <div class="sunny-section-head">
+      <h2>往期幸运周日 <span class="sunny-count" id="pastCount"></span></h2>
+      <button class="sunny-toggle" id="pastToggle" type="button" aria-expanded="false">展开查看 ▾</button>
+    </div>
+    <div class="sunny-rows sunny-past" id="pastRows" hidden></div>
+  </section>
+
+  <!-- 脚注 -->
+  <section class="sunny-notes" id="notesSection">
+    <h3>福利说明</h3>
+    <ul id="notesList"></ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sunny-section" id="faqSection">
+    <div class="sunny-section-head">
+      <h2>常见问题</h2>
+    </div>
+    <div class="sunny-faq" id="faqList"></div>
+  </section>
+</main>
+
+<footer class="sunny-footer">
+  <p>枫叶情报站 · 非官方玩家站点，数据整理自公开补丁说明，仅供查阅。实际福利以游戏内为准。</p>
+</footer>
+
+<script src="data/sunny.js"></script>
+<script src="assets/js/sunny.js"></script>
+</body>
+</html>

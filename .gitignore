@@ -7,3 +7,24 @@ __pycache__/
 
 # Node 依赖
 node_modules/
+
+# 运行日志
+logs/
+
+# 上传辅助脚本的临时缓存
+scripts/_github_blob_cache.json
+
+# 临时验证脚本与截图（下划线前缀）
+scripts/_*.mjs
+scripts/_*.png
+scripts/_*.py
+scripts/__pycache__/
+
+# 官网图片索引（4MB 中间产物，配图已落盘到 assets/img/guide，可随时重建）
+data/guide_image_index.json
+
+# 抓取的官网原始 HTML 证据（临时，不入库）
+data/raw/
+
+# 第三方站点抓取的临时 HTML 证据
+scripts/_mh_*.html
