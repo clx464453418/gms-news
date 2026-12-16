@@ -15,23 +15,23 @@ window.LIBERATION_DATA = {
       total: 6500,
       passMultiplier: 3,
       tasks: [
-        { name: '狮王 Von Leon', need: 500 },
-        { name: '闹钟 Arkarium', need: 500 },
-        { name: '希纳斯 Magnus', need: 500 },
-        { name: '露西德 Lotus', need: 1000 },
-        { name: '黛米安 Damien', need: 1000 },
+        { name: '凡雷恩 Von Leon', need: 500 },
+        { name: '阿卡伊勒 Arkarium', need: 500 },
+        { name: '麦格纳斯 Magnus', need: 500 },
+        { name: '斯乌 Lotus', need: 1000 },
+        { name: '戴米安 Damien', need: 1000 },
         { name: '威尔 Will', need: 1000 },
         { name: '露西德 Lucid', need: 1000 },
-        { name: '觉醒希拉 Verus Hilla', need: 1000 }
+        { name: '真希拉 Verus Hilla', need: 1000 }
       ],
       weekly: [
-        { id: 'lotus', name: '露西德', en: 'Lotus', def: 'Hard', diffs: [{ n: 'Normal', t: 10 }, { n: 'Hard', t: 50 }] },
-        { id: 'damien', name: '黛米安', en: 'Damien', def: 'Hard', diffs: [{ n: 'Normal', t: 10 }, { n: 'Hard', t: 50 }] },
+        { id: 'lotus', name: '斯乌', en: 'Lotus', def: 'Hard', diffs: [{ n: 'Normal', t: 10 }, { n: 'Hard', t: 50 }] },
+        { id: 'damien', name: '戴米安', en: 'Damien', def: 'Hard', diffs: [{ n: 'Normal', t: 10 }, { n: 'Hard', t: 50 }] },
         { id: 'lucid', name: '露西德', en: 'Lucid', def: 'Hard', diffs: [{ n: 'Easy', t: 15 }, { n: 'Normal', t: 20 }, { n: 'Hard', t: 65 }] },
         { id: 'will', name: '威尔', en: 'Will', def: 'Hard', diffs: [{ n: 'Easy', t: 15 }, { n: 'Normal', t: 25 }, { n: 'Hard', t: 75 }] },
-        { id: 'gloom', name: '至暗魔晶', en: 'Gloom', def: 'Chaos', diffs: [{ n: 'Normal', t: 20 }, { n: 'Chaos', t: 65 }] },
-        { id: 'hilla', name: '觉醒希拉', en: 'Verus Hilla', def: 'Hard', diffs: [{ n: 'Normal', t: 45 }, { n: 'Hard', t: 90 }] },
-        { id: 'darknell', name: '敦凯尔', en: 'Darknell', def: 'Hard', diffs: [{ n: 'Normal', t: 25 }, { n: 'Hard', t: 75 }] }
+        { id: 'gloom', name: '格鲁姆', en: 'Gloom', def: 'Chaos', diffs: [{ n: 'Normal', t: 20 }, { n: 'Chaos', t: 65 }] },
+        { id: 'hilla', name: '真希拉', en: 'Verus Hilla', def: 'Hard', diffs: [{ n: 'Normal', t: 45 }, { n: 'Hard', t: 90 }] },
+        { id: 'darknell', name: '黑暗尼尔', en: 'Darknell', def: 'Hard', diffs: [{ n: 'Normal', t: 25 }, { n: 'Hard', t: 75 }] }
       ],
       monthly: [
         { id: 'blackmage', name: '黑魔法师', en: 'Black Mage', def: 'Hard', diffs: [{ n: 'Hard', t: 600 }, { n: 'Extreme', t: 600 }] }

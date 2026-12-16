@@ -22,7 +22,7 @@
   // 按角色成长顺序排列：基础与练级 → 养成系统 → 进阶副本 → 周常活动 → 限时世界。
   // Q 区是限时赛季内容，放在长期攻略之后，避免新玩家误以为它是入坑起点。
   var THEMES = [
-    { key: 'boss-path', name: '按等级推进的 BOSS 路线', ids: ['boss-progression'] },
+    { key: 'boss-path', name: 'BOSS 路线、周常收益与解封痕迹', ids: ['boss-progression', 'boss-crystal-income', 'boss-liberation-traces'] },
     { key: 'gear', name: '装备与角色养成', ids: ['equipment-preset', 'star-core-restoration', 'traits-priority', 'hyper-stats-275', 'whisper-crystal'] },
     { key: 'grind', name: '刷怪与练级效率', ids: ['grind-270'] },
     { key: 'familiar', name: '怪怪卡系统', ids: ['familiar-slots', 'familiar-sets', 'familiar-points'] },
