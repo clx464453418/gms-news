@@ -64,6 +64,7 @@ IGNORE_GLOBS = (
     "scripts/_github_blob_cache.json",
     "scripts/_mh_*.html",
     "data/guide_image_index.json",
+    "assets/img/guide/bosses/*.png",  # 原图本地保留，站上只用 webp 缩略图
 )
 
 
@@ -100,7 +101,8 @@ def api(method, path, body=None, retry=8):
             return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "ignore")[:200]
-            if e.code in (403, 429, 502, 503) and i < retry - 1:
+            # 422 在 tree 批量创建时多为 "request timed out / input too large" 瞬时错误，可退避重试
+            if e.code in (403, 422, 429, 502, 503) and i < retry - 1:
                 # 二级限流需要更长退避：10/20/30/40/50/60/70 秒
                 wait = min(10 * (i + 1), 70)
                 print("    HTTP %d，退避 %ds 重试 (%d/%d)" % (e.code, wait, i + 1, retry), flush=True)
@@ -169,7 +171,7 @@ def main():
     print("父提交", parent[:12], flush=True)
 
     # 单次 tree 条目过多会 422，分批构建：第一批带 base_tree，后续以新树为 base
-    BATCH = 200
+    BATCH = 100
     base = parent
     t = None
     for i in range(0, len(tree), BATCH):

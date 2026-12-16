@@ -304,6 +304,18 @@
     zoomBox.style.display = 'flex';
   };
 
+  // 支持 guide.html?cat=boss / ?q=露西德 深链直达某分类或关键词
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var deepCat = params.get('cat');
+    if (deepCat && (deepCat === 'classes' || Object.prototype.hasOwnProperty.call(catMap, deepCat))) activeCat = deepCat;
+    var deepQ = params.get('q');
+    if (deepQ) {
+      query = deepQ.trim().toLowerCase();
+      if (searchEl) searchEl.value = deepQ;
+    }
+  } catch (err) { /* 忽略非法查询串 */ }
+
   renderCats();
   render();
 })();

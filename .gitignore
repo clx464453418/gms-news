@@ -23,6 +23,9 @@ scripts/__pycache__/
 # 官网图片索引（4MB 中间产物，配图已落盘到 assets/img/guide，可随时重建）
 data/guide_image_index.json
 
+# BOSS 配图原图（4MB，展示仅需 webp 缩略图；原图本地保留备用，不入库）
+assets/img/guide/bosses/*.png
+
 # 抓取的官网原始 HTML 证据（临时，不入库）
 data/raw/
 

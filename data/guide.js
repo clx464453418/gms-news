@@ -1,6 +1,6 @@
 /* 自动生成：GMSR 攻略整理，来源见每条 sourceNote */
 window.GUIDE_DATA = {
-  updatedAt: "2026-11-28",
+  updatedAt: "2026-12-14",
   categories: [
     { key: "boss", name: "BOSS 挑战路线", desc: "按等级与剧情地图推进的 BOSS 练习路线；推荐阶段仅供规划，实际挑战看输出与熟练度" },
     { key: "basic", name: "基础机制与活动", desc: "Q 区活动世界、阳光周日增益与刷怪效率等通用机制" },
